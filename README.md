@@ -121,7 +121,7 @@ ESP32-C3 微控制器搭载 DS18B20 数字温度传感器，以 5 秒为周期�
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/YOUR_USERNAME/aweis-smart-turtle-tank.git
+git clone https://github.com/omegapaopao/aweis-smart-turtle-tank.git
 cd turtle-tank-monitor
 
 # 2. 配置云凭证
