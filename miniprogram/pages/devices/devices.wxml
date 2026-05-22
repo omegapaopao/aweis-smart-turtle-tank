@@ -1,0 +1,108 @@
+<!--
+  智能龟缸温度监控 — 设备管理页面
+  支持多龟缸设备的增删查
+-->
+<view class="page">
+
+  <!-- ========== 顶部标题栏 ========== -->
+  <view class="header-bar">
+    <text class="header-title">我的龟缸设备 ({{deviceList.length}})</text>
+    <view class="add-btn" bindtap="showAdd">
+      <text>+ 添加</text>
+    </view>
+  </view>
+
+  <!-- ========== 设备列表 ========== -->
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="text-muted">加载中...</text>
+  </view>
+
+  <!-- 空列表 -->
+  <view class="empty-container" wx:elif="{{deviceList.length === 0}}">
+    <text class="empty-icon">🐢</text>
+    <text class="empty-text">还没有添加任何龟缸设备</text>
+    <view class="empty-btn" bindtap="showAdd">
+      <text>添加第一台设备</text>
+    </view>
+  </view>
+
+  <!-- 设备列表 -->
+  <view
+    wx:for="{{deviceList}}"
+    wx:key="id"
+    class="device-card card"
+    data-index="{{index}}"
+    bindtap="onDeviceTap"
+    bindlongpress="onLongPress"
+  >
+    <!-- 设备基本信息 -->
+    <view class="device-header">
+      <view class="device-name-row">
+        <view class="online-dot {{item.online ? 'online' : 'offline'}}"></view>
+        <text class="device-name">{{item.name}}</text>
+      </view>
+      <text class="device-id text-muted">ID: {{item.id}}</text>
+    </view>
+
+    <!-- 温度信息 -->
+    <view class="device-temp-row">
+      <view class="device-temp">
+        <text class="temp-number" style="color: {{item.temperature !== null ? (item.temperature < 20 ? '#2196F3' : item.temperature <= 28 ? '#2E8B57' : item.temperature <= 32 ? '#FF9800' : '#F44336') : '#ccc'}};">
+          {{item.temperature !== null ? item.temperature : '--.-'}}
+        </text>
+        <text class="temp-unit">°C</text>
+      </view>
+      <view class="device-status">
+        <text class="status-text" wx:if="{{item.online}}">● 在线</text>
+        <text class="status-text offline" wx:else>● 离线</text>
+        <text class="text-muted update-time" wx:if="{{item.updateTime}}">
+          {{formatTime(item.updateTime)}}
+        </text>
+      </view>
+    </view>
+
+    <view class="device-tip">
+      <text class="text-muted">点击查看实时温度 · 长按删除</text>
+    </view>
+  </view>
+
+  <!-- ========== 添加设备弹窗 ========== -->
+  <view class="modal-mask" wx:if="{{showAddDialog}}" bindtap="hideAdd"></view>
+  <view class="modal-dialog" wx:if="{{showAddDialog}}">
+    <view class="modal-title">添加龟缸设备</view>
+
+    <view class="modal-field">
+      <text class="modal-label">设备 ID</text>
+      <input
+        class="modal-input"
+        placeholder="例如: turtle_tank_2"
+        value="{{newDeviceId}}"
+        bindinput="onDeviceIdInput"
+        maxlength="50"
+      />
+      <text class="modal-hint">需与电脑端 config.json 中的 device_id 一致</text>
+    </view>
+
+    <view class="modal-field">
+      <text class="modal-label">设备名称</text>
+      <input
+        class="modal-input"
+        placeholder="例如: 2号龟缸"
+        value="{{newDeviceName}}"
+        bindinput="onDeviceNameInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="modal-buttons">
+      <view class="modal-btn cancel" bindtap="hideAdd">
+        <text>取消</text>
+      </view>
+      <view class="modal-btn confirm {{adding ? 'disabled' : ''}}" bindtap="addDevice">
+        <text>{{adding ? '添加中...' : '确认添加'}}</text>
+      </view>
+    </view>
+  </view>
+
+</view>

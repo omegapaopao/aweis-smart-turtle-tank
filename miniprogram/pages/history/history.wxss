@@ -1,0 +1,142 @@
+/**
+ * 历史温度曲线页面 — 样式
+ */
+
+.page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* ========== 设备选择器 ========== */
+.device-picker {
+  background: #fff;
+  padding: 20rpx 30rpx;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.device-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.picker-value text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.arrow {
+  color: #999;
+  font-size: 20rpx;
+}
+
+/* ========== 时间范围切换 ========== */
+.range-bar {
+  display: flex;
+  margin: 0 20rpx 16rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.range-btn {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.range-active {
+  background: #2E8B57;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ========== 图表区 ========== */
+.chart-container {
+  position: relative;
+  margin: 0 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.chart-canvas {
+  display: block;
+}
+
+.chart-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.7);
+}
+
+.chart-loading text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ========== 数据摘要 ========== */
+.summary-card {
+  margin-top: 16rpx;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.summary-value {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.summary-value.hot { color: #F44336; }
+.summary-value.cold { color: #2196F3; }
+.summary-value.normal { color: #2E8B57; }
+.summary-value.count { color: #666; }
+
+/* ========== 错误卡片 ========== */
+.error-card {
+  background: #fff3cd;
+  border-left: 6rpx solid #ffc107;
+}
+
+.error-text {
+  color: #856404;
+  font-size: 26rpx;
+  line-height: 1.8;
+}

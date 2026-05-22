@@ -1,0 +1,5 @@
+{
+  "name": "fetchTemp",
+  "version": "1.0.0",
+  "description": "从 CloudBase 托管获取最新温度数据"
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "openapi": true
+  },
+  "triggers": [
+    {
+      "name": "httpTrigger",
+      "type": "http",
+      "config": "\"/uploadTemp\""
+    }
+  ]
+}

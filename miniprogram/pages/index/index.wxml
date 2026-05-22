@@ -1,0 +1,94 @@
+<!--
+  智能龟缸温度监控 — 实时温度页面
+  功能: 大字温度显示 + 颜色预警 + 设备切换 + 自动刷新
+-->
+<view class="page">
+
+  <!-- ========== 设备选择器 ========== -->
+  <view class="device-picker" wx:if="{{deviceList.length > 0}}">
+    <text class="device-label">当前设备</text>
+    <picker
+      mode="selector"
+      range="{{deviceList}}"
+      range-key="name"
+      value="{{deviceIndex}}"
+      bindchange="onDeviceChange"
+    >
+      <view class="picker-value">
+        <text>{{deviceList[deviceIndex].name}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- ========== 温度大字显示区 ========== -->
+  <view class="temp-display-container">
+    <view class="temp-circle" style="border-color: {{tempColor}};">
+
+      <!-- 加载中 -->
+      <block wx:if="{{loading}}">
+        <text class="temp-value" style="color: #ccc;">--.-</text>
+        <text class="temp-unit">°C</text>
+        <text class="temp-status-text">加载中...</text>
+      </block>
+
+      <!-- 正常显示 -->
+      <block wx:elif="{{temperature !== null && !error}}">
+        <text class="temp-value" style="color: {{tempColor}};">{{temperature}}</text>
+        <text class="temp-unit">°C</text>
+        <view class="temp-status-badge" style="background-color: {{tempStatusBg}}; color: {{tempColor}};">
+          {{tempStatus}}
+        </view>
+      </block>
+
+      <!-- 错误状态 -->
+      <block wx:else>
+        <text class="temp-value error-value">--.-</text>
+        <text class="temp-unit">°C</text>
+        <text class="temp-status-text">无数据</text>
+      </block>
+
+    </view>
+  </view>
+
+  <!-- ========== 更新时间 ========== -->
+  <view class="update-info" wx:if="{{updateTime}}">
+    <text class="text-muted">最后更新: {{updateTime}}</text>
+  </view>
+
+  <!-- ========== 温度区间说明 ========== -->
+  <view class="card legend-card">
+    <view class="legend-title">温度区间说明 (乌龟适宜水温 22~28°C)</view>
+    <view class="legend-row">
+      <view class="legend-item">
+        <view class="legend-dot" style="background: #2196F3;"></view>
+        <text>&lt; 20°C 偏冷</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot" style="background: #2E8B57;"></view>
+        <text>20~28°C 适宜</text>
+      </view>
+    </view>
+    <view class="legend-row">
+      <view class="legend-item">
+        <view class="legend-dot" style="background: #FF9800;"></view>
+        <text>28~32°C 偏热</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot" style="background: #F44336;"></view>
+        <text>&gt; 32°C 过热</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 错误提示 ========== -->
+  <view class="card error-card" wx:if="{{error}}">
+    <text class="error-text">{{error}}</text>
+  </view>
+
+  <!-- ========== 底部提示 ========== -->
+  <view class="footer-tip">
+    <text class="text-muted">自动刷新中 (每3秒) · 下拉手动刷新</text>
+  </view>
+
+</view>

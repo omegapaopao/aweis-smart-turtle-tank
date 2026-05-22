@@ -1,0 +1,79 @@
+<!--
+  智能龟缸温度监控 — 历史温度曲线页面
+  使用 Canvas 2D 绑制温度随时间变化的折线图
+-->
+<view class="page">
+
+  <!-- ========== 设备选择器 ========== -->
+  <view class="device-picker" wx:if="{{deviceList.length > 0}}">
+    <text class="device-label">设备</text>
+    <picker
+      mode="selector"
+      range="{{deviceList}}"
+      range-key="name"
+      value="{{deviceIndex}}"
+      bindchange="onDeviceChange"
+    >
+      <view class="picker-value">
+        <text>{{deviceList[deviceIndex].name}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- ========== 时间范围切换按钮 ========== -->
+  <view class="range-bar">
+    <view
+      wx:for="{{timeRanges}}"
+      wx:key="label"
+      class="range-btn {{activeRangeIndex === index ? 'range-active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onRangeChange"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- ========== Canvas 图表区 ========== -->
+  <view class="chart-container">
+    <canvas
+      id="tempChart"
+      type="2d"
+      class="chart-canvas"
+      style="width: 100%; height: 500rpx;"
+    ></canvas>
+
+    <!-- 加载遮罩 -->
+    <view class="chart-loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- ========== 数据摘要 ========== -->
+  <view class="card summary-card" wx:if="{{records.length > 0}}">
+    <view class="summary-row">
+      <view class="summary-item">
+        <text class="summary-label">最高</text>
+        <text class="summary-value hot">{{maxTemp}}°C</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">最低</text>
+        <text class="summary-value cold">{{minTemp}}°C</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">平均</text>
+        <text class="summary-value normal">{{avgTemp}}°C</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">记录数</text>
+        <text class="summary-value count">{{recordCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 错误提示 ========== -->
+  <view class="card error-card" wx:if="{{error}}">
+    <text class="error-text">{{error}}</text>
+  </view>
+
+</view>

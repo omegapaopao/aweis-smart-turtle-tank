@@ -1,0 +1,13 @@
+{
+  "api_url": "https://your-service-id.apigw.tencentcs.com/api/temperature",
+  "device_id": "turtle_tank_1",
+  "target_device_name": "TurtleSensor",
+  "target_device_address": "90:70:69:AD:F9:8A",
+  "service_uuid": "4fafc201-1fb5-459e-8fcc-c5c9c331914b",
+  "characteristic_uuid": "beb5483e-36e1-4688-b7f5-ea07361b26a8",
+  "scan_timeout": 10,
+  "reconnect_delay": 5,
+  "upload_interval": 5,
+  "http_port": 8765,
+  "cloud_writer_url": "http://127.0.0.1:8766"
+}

@@ -1,0 +1,157 @@
+/**
+ * 实时温度页面 — 样式
+ */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========== 设备选择器 ========== */
+.device-picker {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.device-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.picker-value text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.arrow {
+  color: #999 !important;
+  font-size: 20rpx !important;
+}
+
+/* ========== 温度大字显示 ========== */
+.temp-display-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx 0 20rpx;
+}
+
+.temp-circle {
+  width: 420rpx;
+  height: 420rpx;
+  border-radius: 50%;
+  border: 12rpx solid #ccc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.1);
+  transition: border-color 0.5s ease;
+}
+
+.temp-value {
+  font-size: 120rpx;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'DIN', 'Helvetica Neue', sans-serif;
+}
+
+.temp-unit {
+  font-size: 36rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.temp-status-badge {
+  margin-top: 16rpx;
+  padding: 8rpx 32rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.temp-status-text {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.error-value {
+  color: #ccc !important;
+}
+
+/* ========== 更新时间 ========== */
+.update-info {
+  padding: 10rpx 0 20rpx;
+}
+
+/* ========== 温度区间说明 ========== */
+.legend-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.legend-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.legend-row {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 14rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+/* ========== 错误提示 ========== */
+.error-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff3cd;
+  border-left: 6rpx solid #ffc107;
+}
+
+.error-text {
+  color: #856404;
+  font-size: 26rpx;
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+/* ========== 底部提示 ========== */
+.footer-tip {
+  padding: 40rpx;
+}

@@ -1,0 +1,5 @@
+# 智能龟缸温度监控 - 电脑端 BLE 中转脚本依赖
+# 安装命令: pip install -r requirements.txt
+
+bleak>=0.20.0       # 跨平台异步 BLE 库 (支持 Windows/macOS/Linux)
+aiohttp>=3.9.0       # 异步 HTTP 客户端库
